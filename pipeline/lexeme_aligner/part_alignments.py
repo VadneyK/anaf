@@ -163,8 +163,10 @@ def write_edition(tag: str, iso: str, usj_dir: Path, out_dir: Path, dest: Path, 
     grammar_words = bool(lsw.setting("grammar_words", iso)) and not llm_cell        # per-language switches (config/language_switches.json)
     article_drop = bool(lsw.setting("verb_article_drop", iso)) and not llm_cell
     reattach = (lsw.setting("reattach", iso) or None) if not llm_cell else None          # small_word_reattach: rule names
-    verb_complex = bool(lsw.setting("verb_complex", iso)) and not llm_cell   # every edition of the language (owner 2026-12-11); where the
-    vc_mark = verb_complex and edition not in lsw.measured_on("verb_complex", iso)   # rule was not measured, the changed links are marked
+    from lexeme_aligner import kit_settings                                    # a lashon kit where there is one, else the config
+    vc_set = kit_settings.setting("verb_complex", iso)
+    verb_complex = bool(vc_set) and not llm_cell   # every edition of the language (owner 2026-12-11); where the
+    vc_mark = verb_complex and edition not in vc_set["measured_on"]   # rule was not measured, the changed links are marked
     drop_carried = edition not in lsw.measured_on("verb_article_drop", iso)          # (meta channel vcx) as carried
     words = {} if (repeat_repair.enabled() or grammar_words or article_drop or reattach or verb_complex) and not llm_cell else None   # a layer made by a model or by people is left as it is
     by_ref, side = build_compact(tag, usj_dir, heb, out_dir, books, methods, contest, cross_edition_iso=iso, all_units=True,
@@ -196,7 +198,7 @@ def write_edition(tag: str, iso: str, usj_dir: Path, out_dir: Path, dest: Path, 
         swr_tab = swr.table(lsw._config()["reattach"][iso]["table"]); swr_parts = swr.word_parts(spine_db, books)
     if verb_complex:
         from lexeme_aligner import verb_complex as vcx
-        vc_aux = vcx.table(lsw._config()["verb_complex"][iso]["table"]); vc_fin = vcx.finite_keys(spine_db)
+        vc_aux = vc_set["list"]; vc_fin = vcx.finite_keys(spine_db)
     switch_counts = collections.Counter()
     for book in books:
         usj_path = usj_dir / f"{_BOOK_FILE_NUM[book]}-{book}.json"
@@ -468,6 +470,9 @@ def main(argv=None) -> int:
         from lexeme_aligner import repeat_repair, shared_target, language_switches as lsw
         on = lambda name: bool(lsw.setting(name, a.publish_iso)) and not a.llm_cell
         carried = lambda name: lsw.carried_note(name, a.publish_iso, edition)
+        from lexeme_aligner import kit_settings
+        vc_set = kit_settings.setting("verb_complex", a.publish_iso); vc_on = bool(vc_set) and not a.llm_cell
+        vc_from = f"; settings from {vc_set['from']}" if vc_set and vc_set["from"] != "config" else ""
         entry = {"tag": a.iso, "methods": methods, "books": files, "source": sources.get(a.iso, {}),   # the text's licence pointer
                  **({"repeat_repair": repeat_repair.RULE} if repeat_repair.enabled() else {}),
                  **({"shared_target_low": shared_target.RULE + ("" if lsw.setting("shared_target_low", a.publish_iso) != "nt" else "; New Testament only")}
@@ -477,11 +482,11 @@ def main(argv=None) -> int:
                      + carried("verb_article_drop")} if on("verb_article_drop") else {}),
                  **({"reattach": __import__("lexeme_aligner.small_word_reattach", fromlist=["RULE"]).RULE.format(
                      rules=", ".join(lsw.setting("reattach", a.publish_iso))) + carried("reattach")} if on("reattach") else {}),
-                 **({"verb_complex": __import__("lexeme_aligner.verb_complex", fromlist=["RULE"]).RULE} if on("verb_complex")
-                    and edition in lsw.measured_on("verb_complex", a.publish_iso) else {}),
+                 **({"verb_complex": __import__("lexeme_aligner.verb_complex", fromlist=["RULE"]).RULE + vc_from} if vc_on
+                    and edition in vc_set["measured_on"] else {}),
                  **({"verb_complex": __import__("lexeme_aligner.verb_complex", fromlist=["CARRIED_RULE"]).CARRIED_RULE.format(
-                     measured=", ".join(lsw.measured_on("verb_complex", a.publish_iso)))} if on("verb_complex")
-                    and edition not in lsw.measured_on("verb_complex", a.publish_iso) else {}),
+                     measured=", ".join(vc_set["measured_on"])) + vc_from} if vc_on
+                    and edition not in vc_set["measured_on"] else {}),
                  **({"parts": pin} if pin and used else {}), **({"nt_source": nts} if nts else {}),
                  **verse_numbering(a.iso, a.usj_dir, a.dest, SPINE_DB)}
         if a.not_in_statistics_pool:
