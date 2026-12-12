@@ -6,32 +6,21 @@ from the kit has been shown equal to a build from the config and the owner says 
 
 `from` = "lashon kit <iso>" or "config"; the builder names it in the manifest note. ALIGNER_KITS=0 reads the config only (the check
 build); ALIGNER_<SWITCH>=0 turns the switch off as before. Only switches lashon's kits.switches() knows are read from a kit."""
-import os
-
 from lexeme_aligner import language_switches as lsw
 
-KIT_SWITCHES = ("verb_complex",)
+KIT_SWITCHES = ("verb_complex", "kind_mismatch")      # the switches lashon's kits.switches() can hold (the test walks these)
 _TABLE = {"verb_complex": lambda path: __import__("lexeme_aligner.verb_complex", fromlist=["table"]).table(path)}
 
 
-def _kit(name: str, iso: str):
-    if os.environ.get("ALIGNER_KITS", "") == "0" or name not in KIT_SWITCHES:
-        return None
-    from lashon import kits
-    if iso not in kits.available():
-        return None
-    return kits.switches(iso).get(name)
-
-
 def setting(name: str, iso: str) -> dict | None:
-    if os.environ.get(f"ALIGNER_{name.upper()}", "") == "0":
-        return None
-    k = _kit(name, iso)
-    if k is not None:
-        return {"value": k["value"], "measured_on": list(k["measured_on"]), "list": k.get("list"), "from": f"lashon kit {iso}"}
+    """Kit first, config as fallback: the value and measured_on through lashon's language_switches (which reads the kit since
+    2026-12-12), the list from the kit or from the config's table, and where it was read."""
     v = lsw.setting(name, iso)
     if v is None:
         return None
-    e = lsw._config()[name][iso]
-    return {"value": v, "measured_on": lsw.measured_on(name, iso), "list": _TABLE[name](e["table"]) if "table" in e else None,
-            "from": "config"}
+    k = lsw.from_kit(name, iso)
+    if k is not None:
+        lst = k.get("list")
+    else:
+        e = lsw._config()[name][iso]; lst = _TABLE[name](e["table"]) if name in _TABLE and "table" in e else None
+    return {"value": v, "measured_on": lsw.measured_on(name, iso), "list": lst, "from": lsw.source(name, iso)}
