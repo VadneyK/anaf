@@ -25584,6 +25584,86 @@
             "2CO13-13",
             "ACT19-40"
           ]
+        },
+        "dan_dfb": {
+          "books": {
+            "1CO": "1CO_4a6ba234.json",
+            "1JN": "1JN_ead9e9ea.json",
+            "1KI": "1KI_0466772c.json",
+            "1PE": "1PE_a1d87e9e.json",
+            "1TH": "1TH_78433413.json",
+            "1TI": "1TI_f6389a70.json",
+            "2CO": "2CO_25f512b4.json",
+            "2JN": "2JN_8b6db735.json",
+            "2KI": "2KI_7f7da6e0.json",
+            "2PE": "2PE_6dc604ee.json",
+            "2SA": "2SA_f3027a7b.json",
+            "2TH": "2TH_b4fb2d50.json",
+            "2TI": "2TI_59bbc110.json",
+            "3JN": "3JN_63f7efae.json",
+            "ACT": "ACT_25ce44db.json",
+            "AMO": "AMO_f44594f7.json",
+            "COL": "COL_b7d75ca0.json",
+            "DAN": "DAN_095d2d3a.json",
+            "DEU": "DEU_9cc221f5.json",
+            "ECC": "ECC_d363f83c.json",
+            "EPH": "EPH_b79607af.json",
+            "EXO": "EXO_2ac2dfd3.json",
+            "EZK": "EZK_750140f3.json",
+            "GAL": "GAL_870e3d5e.json",
+            "GEN": "GEN_158a444e.json",
+            "HAB": "HAB_88b506e9.json",
+            "HAG": "HAG_e3a53884.json",
+            "HEB": "HEB_2989e1fd.json",
+            "ISA": "ISA_11f62115.json",
+            "JAS": "JAS_49f1b6ac.json",
+            "JDG": "JDG_82fa1738.json",
+            "JER": "JER_7c3cd423.json",
+            "JHN": "JHN_5e56e7c4.json",
+            "JOB": "JOB_db00a1a9.json",
+            "JOL": "JOL_c4e8d0e1.json",
+            "JON": "JON_3abc87be.json",
+            "JUD": "JUD_707189ae.json",
+            "LAM": "LAM_91ebb8bc.json",
+            "LEV": "LEV_398f2501.json",
+            "LUK": "LUK_22a4d5a6.json",
+            "MAT": "MAT_f77009dd.json",
+            "MIC": "MIC_a626f7ca.json",
+            "MRK": "MRK_0f43fce0.json",
+            "NAM": "NAM_5c21ee37.json",
+            "NUM": "NUM_0db0a28d.json",
+            "OBA": "OBA_63e25bc5.json",
+            "PHM": "PHM_8838fee4.json",
+            "PHP": "PHP_0c63aa38.json",
+            "PRO": "PRO_0db32c9b.json",
+            "PSA": "PSA_9c0812f2.json",
+            "REV": "REV_cdd6ccf0.json",
+            "ROM": "ROM_e25923cb.json",
+            "RUT": "RUT_e05a5898.json",
+            "TIT": "TIT_18c26e5e.json",
+            "ZEC": "ZEC_a02140df.json",
+            "ZEP": "ZEP_1988d34e.json"
+          },
+          "methods": [
+            "spanext",
+            "eflomal",
+            "gloss",
+            "gapfill",
+            "fnrule"
+          ],
+          "repeat_repair": "repeat-repair/1 (twins in order onto free occurrences; joined token + nearest free occurrence within 3 words)",
+          "source": {
+            "edition": "dan_dfb",
+            "license_url": "https://denfriebibel.dk",
+            "provider": "Den Frie Bibel, github.com/EzerIT/DFB (commit 4f2efc74786d, 2026-11-26)"
+          },
+          "tag": "dan_dfb",
+          "tokenizer_version": 3,
+          "verse_map": "_versification_org+2CO13-13.json",
+          "versification": "org",
+          "versification_nt": [
+            "2CO13-13"
+          ]
         }
       }
     },
@@ -89187,6 +89267,74 @@
           "versification_nt": [
             "2CO13-13",
             "JHN7-52"
+          ]
+        }
+      }
+    },
+    "pfl": {
+      "editions": {
+        "pfl_elw": {
+          "books": {
+            "1CO": "1CO_f0ad7eee.json",
+            "1JN": "1JN_46e34da7.json",
+            "1PE": "1PE_44419a93.json",
+            "1TH": "1TH_c8579559.json",
+            "1TI": "1TI_02630c6b.json",
+            "2CO": "2CO_7458f221.json",
+            "2JN": "2JN_a731c734.json",
+            "2PE": "2PE_b3396ab7.json",
+            "2TH": "2TH_494714a8.json",
+            "2TI": "2TI_2a7d5941.json",
+            "3JN": "3JN_455909b1.json",
+            "ACT": "ACT_3fffebc9.json",
+            "AMO": "AMO_13a9cdba.json",
+            "COL": "COL_3c3a2d4b.json",
+            "EPH": "EPH_2e7c4d89.json",
+            "GAL": "GAL_8f2de41f.json",
+            "HAB": "HAB_f99f3d25.json",
+            "HAG": "HAG_0e2dd965.json",
+            "HEB": "HEB_48bf30f8.json",
+            "HOS": "HOS_bedfc859.json",
+            "JAS": "JAS_9e6503a4.json",
+            "JHN": "JHN_ff427a2c.json",
+            "JOL": "JOL_cec7f093.json",
+            "JON": "JON_27c62364.json",
+            "JUD": "JUD_4b9dfd24.json",
+            "LUK": "LUK_d37347f9.json",
+            "MAL": "MAL_b28eb5f6.json",
+            "MAT": "MAT_a6b18ada.json",
+            "MIC": "MIC_46b9a4e8.json",
+            "MRK": "MRK_db959f8f.json",
+            "NAM": "NAM_3618793a.json",
+            "OBA": "OBA_eb0cea98.json",
+            "PHM": "PHM_0b73cacd.json",
+            "PHP": "PHP_ec4f4378.json",
+            "REV": "REV_83dc6437.json",
+            "ROM": "ROM_d75f3ad9.json",
+            "TIT": "TIT_9343e9e5.json",
+            "ZEC": "ZEC_26a490ee.json",
+            "ZEP": "ZEP_469c8388.json"
+          },
+          "methods": [
+            "spanext",
+            "eflomal",
+            "gloss",
+            "gapfill",
+            "fnrule"
+          ],
+          "repeat_repair": "repeat-repair/1 (twins in order onto free occurrences; joined token + nearest free occurrence within 3 words)",
+          "source": {
+            "edition": "pfl_elw",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "provider": "the translator, Dieter Zimmer (Es lewennische Wort, ELW)"
+          },
+          "tag": "pfl_elw",
+          "tokenizer_version": 3,
+          "verse_map": "_versification_org+2CO13-13+ACT19-40.json",
+          "versification": "org",
+          "versification_nt": [
+            "2CO13-13",
+            "ACT19-40"
           ]
         }
       }

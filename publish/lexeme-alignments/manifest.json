@@ -45509,6 +45509,42 @@
       "surfaces": 5471,
       "testament": "NT"
     },
+    "pfl": {
+      "base_texts": [
+        "pfl_elw"
+      ],
+      "books": 39,
+      "by_base_text": {
+        "pfl_elw": 36984
+      },
+      "by_method": {
+        "eflomal": 22523,
+        "gapfill": 126,
+        "gloss": 14335
+      },
+      "content_sha256": "214d4383f90cb692b360f8cfa0850aa4219e023cca7e832c5970e19142bd45ca",
+      "file": "iso=pfl/data.parquet",
+      "hi_conf_ge_0.9": 12286,
+      "language": "Palatine German",
+      "lexemes": 6795,
+      "methods": [
+        "eflomal",
+        "gloss",
+        "gapfill"
+      ],
+      "min_count": 1,
+      "rows": 36984,
+      "sources": {
+        "pfl_elw": {
+          "edition": "pfl_elw",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "provider": "the translator, Dieter Zimmer (Es lewennische Wort, ELW)"
+        }
+      },
+      "strongs": 6728,
+      "surfaces": 10914,
+      "testament": "NT+OT"
+    },
     "pga": {
       "base_texts": [
         "pga_pbt"

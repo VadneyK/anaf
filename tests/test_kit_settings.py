@@ -19,9 +19,11 @@ def test_kit_equals_config(iso, monkeypatch):
         assert {f: k[f] for f in ("value", "measured_on", "list")} == {f: c[f] for f in ("value", "measured_on", "list")}, (iso, name)
 
 
-def test_language_without_kit_reads_config():
-    s = kit_settings.setting("verb_complex", "ben")
-    assert s is not None and s["from"] == "config" and s["value"] == lsw.setting("verb_complex", "ben") and s["list"]
+def test_language_without_kit_reads_config(monkeypatch):
+    """A language lashon has no kit for reads the config (simulated: kits.available() empty; every language with a switch may get a kit)."""
+    monkeypatch.setattr(kits, "available", lambda: [])
+    s = kit_settings.setting("verb_complex", "hin")
+    assert s is not None and s["from"] == "config" and s["value"] == lsw._config()["verb_complex"]["hin"]["value"] and s["list"]
 
 
 def test_switch_off_by_environment(monkeypatch):

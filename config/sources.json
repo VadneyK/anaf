@@ -2544,6 +2544,11 @@
     "license_url": "https://ebible.org/Scriptures/details.php?id=dan1931",
     "provider": "bible.helloao.org"
   },
+  "dan_dfb": {
+    "edition": "dan_dfb",
+    "license_url": "https://denfriebibel.dk",
+    "provider": "Den Frie Bibel, github.com/EzerIT/DFB (commit 4f2efc74786d, 2026-11-26)"
+  },
   "dao_twf": {
     "edition": "dao_twf",
     "license_url": "https://ebible.org/Scriptures/details.php?id=dao",
@@ -8723,6 +8728,11 @@
     "edition": "PEZBSM",
     "license_url": null,
     "provider": "4.dbt.io (Digital Bible Platform / Bible Brain)"
+  },
+  "pfl_elw": {
+    "edition": "pfl_elw",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "the translator, Dieter Zimmer (Es lewennische Wort, ELW)"
   },
   "pga_pbt": {
     "edition": "pga_pbt",
