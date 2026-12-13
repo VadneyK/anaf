@@ -13334,23 +13334,25 @@
     },
     "dan": {
       "base_texts": [
-        "dan_det"
+        "dan_det",
+        "dan_dfb"
       ],
       "books": 66,
       "by_base_text": {
-        "dan_det": 99419
+        "dan_det": 99419,
+        "dan_dfb": 61540
       },
       "by_method": {
-        "eflomal": 57953,
-        "gapfill": 703,
-        "gloss": 35591,
-        "spanext": 5172
+        "eflomal": 92219,
+        "gapfill": 870,
+        "gloss": 59597,
+        "spanext": 8273
       },
-      "content_sha256": "1c3cb9eceb430e6d4caa8e404d861e5643806b21f9e8ccca449b1e755a49b32e",
+      "content_sha256": "ecc3ba67fa03758aa9e404d2c1917c6157b70679d114b0763d40c5ddb0b830a4",
       "file": "iso=dan/data.parquet",
-      "hi_conf_ge_0.9": 31331,
+      "hi_conf_ge_0.9": 51375,
       "language": "Danish",
-      "lexemes": 13725,
+      "lexemes": 13846,
       "methods": [
         "spanext",
         "eflomal",
@@ -13358,16 +13360,21 @@
         "gapfill"
       ],
       "min_count": 1,
-      "rows": 99419,
+      "rows": 160959,
       "sources": {
         "dan_det": {
           "edition": "dan_det",
           "license_url": "https://ebible.org/Scriptures/details.php?id=dan1931",
           "provider": "bible.helloao.org"
+        },
+        "dan_dfb": {
+          "edition": "dan_dfb",
+          "license_url": "https://denfriebibel.dk",
+          "provider": "Den Frie Bibel, github.com/EzerIT/DFB (commit 4f2efc74786d, 2026-11-26)"
         }
       },
-      "strongs": 12870,
-      "surfaces": 29391,
+      "strongs": 12981,
+      "surfaces": 36946,
       "testament": "NT+OT"
     },
     "dao": {

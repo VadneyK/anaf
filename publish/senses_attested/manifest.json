@@ -2680,26 +2680,32 @@
     },
     "dan": {
       "base_texts": [
-        "dan_det"
+        "dan_det",
+        "dan_dfb"
       ],
-      "books": 248,
-      "content_sha256": "3676ce4939c19872e95d0fa8ee28780048a65702601f8e1f1798fcbc753b7825",
+      "books": 449,
+      "content_sha256": "80fc4b4d48326cc115cc2045b71297cd0af8cbf28d82858e5f3a1970c6f42ba3",
       "file": "iso=dan/data.parquet",
       "language": "Danish",
-      "lexeme_stem_senses": 17153,
-      "lexemes": 8525,
+      "lexeme_stem_senses": 17200,
+      "lexemes": 8535,
       "method": "eflomal+gapfill+gloss+spanext",
       "min_count": 1,
-      "rows": 88311,
+      "rows": 101791,
       "source_corpus": "WLC",
       "sources": {
         "dan_det": {
           "edition": "dan_det",
           "license_url": "https://ebible.org/Scriptures/details.php?id=dan1931",
           "provider": "bible.helloao.org"
+        },
+        "dan_dfb": {
+          "edition": "dan_dfb",
+          "license_url": "https://denfriebibel.dk",
+          "provider": "Den Frie Bibel, github.com/EzerIT/DFB (commit 4f2efc74786d, 2026-11-26)"
         }
       },
-      "surfaces": 24115,
+      "surfaces": 25592,
       "testament": "OT"
     },
     "dbq": {
@@ -9021,6 +9027,30 @@
         }
       },
       "surfaces": 54350,
+      "testament": "OT"
+    },
+    "pfl": {
+      "base_texts": [
+        "pfl_elw"
+      ],
+      "books": 103,
+      "content_sha256": "04fb74976a69f11eb26667e7a4ffb09777945b6a767cd8c60f63fa1208e6fc46",
+      "file": "iso=pfl/data.parquet",
+      "language": "Palatine German",
+      "lexeme_stem_senses": 856,
+      "lexemes": 686,
+      "method": "eflomal+gapfill+gloss",
+      "min_count": 1,
+      "rows": 2056,
+      "source_corpus": "WLC",
+      "sources": {
+        "pfl_elw": {
+          "edition": "pfl_elw",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "provider": "the translator, Dieter Zimmer (Es lewennische Wort, ELW)"
+        }
+      },
+      "surfaces": 945,
       "testament": "OT"
     },
     "pil": {
