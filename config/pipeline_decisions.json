@@ -11446,7 +11446,7 @@
    "value": true
   },
   "target_normalization": {
-   "source": "self-derived (target_morph.py tokens/type=17.59)",
+   "source": "self-derived (target_morph.py tokens/type=17.37)",
    "value": "surface"
   }
  },

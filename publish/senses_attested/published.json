@@ -361,7 +361,7 @@
     "pcm": {"date": "2026-12-03", "entry_sha256": "f05a7299f6dea44a0ef87a9ef250ceed8929e0b3bb940fee39e683cca7265907", "revision": "0d97fec9fac7e94c628e4624338a31c83c7874a2", "seeded": true},
     "pdc": {"date": "2026-12-03", "entry_sha256": "411b55af94bce5f6c7f2c66e8dc7ffc5d0f34be612cad2777b12ed34f12789cf", "revision": "0d97fec9fac7e94c628e4624338a31c83c7874a2", "seeded": true},
     "pes": {"date": "2026-12-03", "entry_sha256": "ee3c97fd0502264b5d5d718235b8ffc318ba8f4a4cca6600122f531eb23dc6e9", "revision": "0d97fec9fac7e94c628e4624338a31c83c7874a2", "seeded": true},
-    "pfl": {"date": "2026-12-13", "entry_sha256": "77f016c5e31846c198680ebc6318e30206ca24d856eaa894778786466d781cac", "revision": "c8058cc482e1012b344bd87f50511dd3fe217065"},
+    "pfl": {"date": "2026-12-13", "entry_sha256": "25a2f9b82c1fa3190dca22da72e3cc807c7bbce08eb44ab0f6ad011d07efc1f2", "revision": "c359d30e85d8fbf0c63a13cad885e13dd1096bc7"},
     "pil": {"date": "2026-12-03", "entry_sha256": "c78745b5550667cc6d52b05c529a9ccaee378c1775e487785de9c39bd0e81a73", "revision": "0d97fec9fac7e94c628e4624338a31c83c7874a2", "seeded": true},
     "piu": {"date": "2026-12-03", "entry_sha256": "c8f901028479b88b257a584f4be70abe797e13305c0681c805640b950c51b5d5", "revision": "0d97fec9fac7e94c628e4624338a31c83c7874a2", "seeded": true},
     "pjt": {"date": "2026-12-03", "entry_sha256": "950fc3f93fa321a269eababedd31ba37afe0d89227214665b88a82b0d46a10b6", "revision": "0d97fec9fac7e94c628e4624338a31c83c7874a2", "seeded": true},

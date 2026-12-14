@@ -45522,25 +45522,25 @@
       ],
       "books": 39,
       "by_base_text": {
-        "pfl_elw": 36984
+        "pfl_elw": 36631
       },
       "by_method": {
-        "eflomal": 22523,
-        "gapfill": 126,
-        "gloss": 14335
+        "eflomal": 22096,
+        "gapfill": 99,
+        "gloss": 14436
       },
-      "content_sha256": "214d4383f90cb692b360f8cfa0850aa4219e023cca7e832c5970e19142bd45ca",
+      "content_sha256": "6848649fe5fc5de7ee404429003c1adfc5a40cd0ed2de8ca9e50fc3be6dfd6b1",
       "file": "iso=pfl/data.parquet",
-      "hi_conf_ge_0.9": 12286,
+      "hi_conf_ge_0.9": 11686,
       "language": "Palatine German",
-      "lexemes": 6795,
+      "lexemes": 6807,
       "methods": [
         "eflomal",
         "gloss",
         "gapfill"
       ],
       "min_count": 1,
-      "rows": 36984,
+      "rows": 36631,
       "sources": {
         "pfl_elw": {
           "edition": "pfl_elw",
@@ -45548,8 +45548,8 @@
           "provider": "the translator, Dieter Zimmer (Es lewennische Wort, ELW)"
         }
       },
-      "strongs": 6728,
-      "surfaces": 10914,
+      "strongs": 6740,
+      "surfaces": 10440,
       "testament": "NT+OT"
     },
     "pga": {

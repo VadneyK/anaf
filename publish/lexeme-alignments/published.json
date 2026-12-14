@@ -1260,7 +1260,7 @@
     "peg": {"date": "2026-12-03", "entry_sha256": "8017ed968541403b7a2a519f8e628d1e3eecef7d52e752ebeb8cab498eceb6b5", "revision": "68e160f09d4781c402042f179be1d67655d3d75d", "seeded": true},
     "pes": {"date": "2026-12-03", "entry_sha256": "ef731f66118ffe4129ef92159d4954ee7fa9f42c30fabb2cd8b086a23c230b75", "revision": "68e160f09d4781c402042f179be1d67655d3d75d", "seeded": true},
     "pez": {"date": "2026-12-03", "entry_sha256": "38affbfbaea8d389b423e07fc3624e5e690f2ee7ddd8757973cce372581b41d4", "revision": "68e160f09d4781c402042f179be1d67655d3d75d", "seeded": true},
-    "pfl": {"date": "2026-12-13", "entry_sha256": "56cc9ae4057225f66fbb220493804e6030fd2aa55720cfa3a93de83be52b3e90", "revision": "a145ba0dc3aad33d3c09ddfec55995422c147e2e"},
+    "pfl": {"date": "2026-12-13", "entry_sha256": "de63954be4fc68dc30e20e5ff2207f2dace438e4f4fb92046be7d5eeff991242", "revision": "1bbfe1fe55c9ad4a845afc1ab397e309ae6d866f"},
     "pga": {"date": "2026-12-03", "entry_sha256": "cc62b62872cefcec5f31c326803fbf0e456e0b8fb3033e88942efc6d28f8e2ff", "revision": "68e160f09d4781c402042f179be1d67655d3d75d", "seeded": true},
     "phr": {"date": "2026-12-03", "entry_sha256": "b7a833068f3b6e372e732c818cf4792d802582eb127d517d63285fc2113dd45d", "revision": "68e160f09d4781c402042f179be1d67655d3d75d", "seeded": true},
     "pib": {"date": "2026-12-03", "entry_sha256": "d0e7f31dd0ff074ebba913a45b9e3b5d3b8e9c8ed6922c4a44b32213c284d15f", "revision": "68e160f09d4781c402042f179be1d67655d3d75d", "seeded": true},
