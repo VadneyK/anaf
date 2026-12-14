@@ -13,7 +13,7 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
 ]
 dependencies = [
-    "eflomal>=1.0.0b2",   # statistical aligner (HMM); C build — see README for the Apple-clang note
+    "eflomal>=1.0.0b2",   # statistical aligner (HMM); C build — Apple-clang note in docs/align-your-own-text.md
     "numpy",              # pulled by eflomal
     "zstandard; python_version < '3.14'",
     "lashon @ git+https://github.com/bcv-commons/lashon.git",   # the base layer (texts, references, source) and the language analysis, moved there 2026-12-11
@@ -41,6 +41,5 @@ translit = ["uroman"]                     # M4 (2026-09-27) — gloss_align.roma
 lexeme-aligner = "lexeme_aligner.cli:main"   # run | batch | grammar | publish | status | eval | text-strip | align-text | fetch-inputs | split-detect | ...
 
 [tool.setuptools]
-packages = ["lexeme_aligner", "lexeme_aligner.eval", "lexeme_aligner.generators",
-            "lexeme_aligner.family_split", "lexeme_aligner.family_split.bantu", "lexeme_aligner.family_split.nouncut"]
+packages = ["lexeme_aligner", "lexeme_aligner.eval", "lexeme_aligner.generators"]   # family_split lives in lashon since 2026-12-11 (reached through lexeme_aligner/_moved.py)
 package-dir = { "lexeme_aligner" = "pipeline/lexeme_aligner" }
