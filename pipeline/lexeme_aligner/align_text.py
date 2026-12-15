@@ -11,8 +11,9 @@ plus an edition id and the language's ISO 639-3 code. The output folder gets the
     OUT/target-stopwords/, target-morphology/      computed from THIS text (never read from our published lists)
     OUT/lexroot/                                   the eflomal-only lexeme export of this text
     OUT/lexroot-pool/                              that export + the language's published pool: what the gloss step bootstraps from
-    OUT/align-text-run.json                        the run record: package version, git commit, sha256 of the text and of every
-                                                   data/settings input, each step's command, exit code and time
+    OUT/align-text-run.json                        the run record: package version, git commit (ours and lashon's), the language's
+                                                   kit (version, sha256 of its files), sha256 of the text and of every data/settings
+                                                   input, each step's command, exit code and time
     OUT/guard.log                                  only if something tried to write elsewhere (that step then fails)
 
 Steps (the per-edition part of full_chain, word route): eflomal (NT first, then the OT with the NT bridge when nt_bridge.applies) ->
@@ -80,7 +81,10 @@ SETTINGS = ["config/bibles_vrs/dbt_vrs_index.json", "config/contest_rule.json", 
             "config/sources.json", "config/spanext_flags.json", "config/takedown.json", "config/text_strip_rules.json",
             "config/gram_struct/article_bound.json", "config/gram_struct/external/<iso>.json", "config/gram_struct/imputed/<iso>.json",
             "pipeline/vendor/versification/nt-variants.json", "pipeline/vendor/versification/ot-variants.json",
-            "pipeline/vendor/versification/schemes/hebrew.tsv", "publish/compact-alignments/_index/_source.json"]
+            "pipeline/vendor/versification/schemes/hebrew.tsv", "publish/compact-alignments/_index/_source.json",
+            # read by a step and absent from the record until the read trace of 2026-12-15 (pipeline/work/input-trace)
+            "config/language_switches.json", "config/nt_variants_local.json", "config/ot_rows_local.json", "config/target_parts.json",
+            "config/pins/<edition>.json", "publish/part-alignments/manifest.json", "publish/target-stopwords/<iso>.txt"]
 
 
 def sha256(fp: Path) -> str:
@@ -89,6 +93,85 @@ def sha256(fp: Path) -> str:
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def _git_state(root: Path, *paths: str) -> dict:
+    """{git_commit, git_dirty} of a checkout (dirty = tracked files under `paths` changed since the commit); {} when `root` is none."""
+    try:
+        commit = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        top = subprocess.run(["git", "-C", str(root), "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                             check=True).stdout.strip()
+        if Path(top).resolve() != root.resolve():      # `root` only lies inside someone else's checkout (e.g. a venv in a repository)
+            return {}
+        dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no", "--", *paths],
+                               capture_output=True, text=True, check=True).stdout.strip()
+        return {"git_commit": commit, "git_dirty": bool(dirty)}
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+
+
+def lashon_version() -> dict:
+    """lashon as this run imports it (the base layer and the language analysis live there since 2026-12-11): package version, where the
+    package lies, its commit (a checkout: git, with `git_dirty`; an install from git: the commit pip recorded, `installed_commit`)."""
+    out: dict = {}
+    try:
+        import lashon
+        from importlib.metadata import distribution
+        out["path"] = str(Path(lashon.__file__).resolve().parent)
+        dist = distribution("lashon")
+        out["package"] = dist.version
+        direct = dist.read_text("direct_url.json")
+        vcs = (json.loads(direct).get("vcs_info") or {}) if direct else {}
+        if vcs.get("commit_id"):
+            out["installed_commit"] = vcs["commit_id"]
+    except Exception:
+        out.setdefault("package", None)
+    if out.get("path"):
+        out.update(_git_state(Path(out["path"]).parent, "lashon", "kits"))
+    return out
+
+
+def kit_record(iso: str) -> dict:
+    """The language's kit as the steps read it (lashon.kits.record): its version and format, and the sha256 of every file directly in the
+    kit's folder (kit.yaml, repairs.yaml) and of each list, table or model a repair's setting names. {"used": False, "why"} when there
+    is no kits folder or the language has no kit (the steps then take the switches from config/language_switches.json, which the kit
+    tests hold equal)."""
+    try:
+        from lashon import kits
+        root = kits.root()
+        if not root.is_dir():                          # e.g. lashon installed as a package: kits are data of its checkout ($LASHON_KITS)
+            return {"used": False, "why": f"no kits folder at {root}", "root": str(root)}
+        if iso not in kits.available():
+            return {"used": False, "why": f"no kit for {iso}", "root": str(root)}
+        return {"used": True, **kits.record(iso)}
+    except Exception as e:                             # the record must not stop a run
+        return {"used": None, "error": f"{type(e).__name__}: {e}"}
+
+
+def more_inputs(env: dict, bridge: bool, source_parts: bool) -> dict:
+    """Inputs the steps resolve themselves (a vendored default, or the environment setting the step is given): the text-faults table,
+    the Glottolog lineage, the split family templates, the word-parts tables (source-parts route), the Aramaic-Hebrew equivalents
+    (when the NT bridge runs). Resolved here as the steps resolve them, from the same environment."""
+    from lashon.cuts import split_gen
+    from lexeme_aligner import nt_bridge, text_faults
+    out = {"text_faults": _file_entry(Path(env.get("ALIGNER_TEXT_FAULTS") or text_faults.DEFAULT)),
+           "glottolog_lineage": _file_entry(Path(env.get("ALIGNER_GLOTTOLOG_LINEAGE") or split_gen.LINEAGE))}
+    for f in sorted(split_gen.FAMILIES.glob("*.json")):
+        out[f"split_families/{f.name}"] = _file_entry(f)
+    if source_parts:
+        d = Path(env.get("ALIGNER_WORD_PARTS") or REPO / "pipeline/vendor/word-parts/v1.1")     # = source_parts.PARTS_DIR in the step
+        for f in ("greek/parts.tsv", "hebrew/parts.tsv"):
+            out[f"word_parts/{f}"] = _file_entry(d / f)
+    if bridge:
+        try:
+            cfg = nt_bridge.load_config()
+            a = nt_bridge.aramaic_setting(cfg, env)
+            if a:
+                for f in sorted((cfg.get("aramaic") or {}).get("sha256") or ["data/lexemes.parquet", "data/words.parquet"]):
+                    out[f"aramaic/{f}"] = {**_file_entry(a[1] / f), "mode": a[0]}
+        except SystemExit as e:                        # the step itself stops the run with this message
+            out["aramaic"] = {"error": str(e)}
+    return out
 
 
 def text_digest(usj: Path) -> tuple[str, list[str]]:
@@ -115,6 +198,7 @@ def package_version() -> dict:
         out["git_dirty"] = bool(dirty)          # tracked code/settings changed since the commit (the run may not be reproducible from it)
     except (OSError, subprocess.CalledProcessError):
         out["git_commit"] = None
+    out["lashon"] = lashon_version()
     return out
 
 
@@ -684,8 +768,10 @@ def main(argv: list[str] | None = None) -> int:
         **({"eflomal_prior_file": _file_entry(args.eflomal_prior_file)} if args.eflomal_prior_file else {}),
         "source_parts": ({**_file_entry(args.source_parts), "word_spine": str(word_spine)} if word_spine is not None
                          else {"used": False, "why": source_parts_off}),
-        "data": {k: _file_entry(fp) for k, fp in inputs.items()},
-        "settings": {p.replace("<iso>", args.iso): _file_entry(settings_path(p, args.iso, data)) for p in SETTINGS},
+        "data": {**{k: _file_entry(fp) for k, fp in inputs.items()}, **more_inputs(env, bridge, word_spine is not None)},
+        "kit": kit_record(args.iso),
+        "settings": {p.replace("<iso>", args.iso).replace("<edition>", args.edition):
+                     _file_entry(settings_path(p.replace("<edition>", args.edition), args.iso, data)) for p in SETTINGS},
         "steps": [],
     }
 

@@ -149,3 +149,34 @@ def test_plan_parts_prior_file_reaches_every_eflomal_step(tmp_path):
     assert sum("--eflomal-prior-file" in c for _n, c, *_ in steps) == len(efl)
     bridged = align_text.plan_parts(tmp_path / "usj", "zin_wbt", "zin", tmp_path, "", True, None, tmp_path / "w.parquet", prior_file=pf)
     assert sum("--eflomal-prior-file" in c for _n, c, *_ in bridged) == 2
+
+
+def test_run_record_names_lashon_the_kit_and_the_inputs_steps_resolve_themselves(tmp_path, monkeypatch):
+    """Read trace 2026-12-15: steps read these and the record did not name them."""
+    v = align_text.package_version()["lashon"]
+    assert v["path"].endswith("lashon") and v["package"]
+    assert v.get("git_commit") or v.get("installed_commit")                  # a checkout or an install from git: one of the two
+    for p in ("config/language_switches.json", "config/target_parts.json", "config/nt_variants_local.json", "config/ot_rows_local.json",
+              "config/pins/<edition>.json", "publish/part-alignments/manifest.json", "publish/target-stopwords/<iso>.txt"):
+        assert p in align_text.SETTINGS
+    faults = tmp_path / "faults.tsv"
+    faults.write_text("edition\n", encoding="utf-8")
+    m = align_text.more_inputs({"ALIGNER_TEXT_FAULTS": str(faults), "ALIGNER_WORD_PARTS": str(tmp_path / "wp")}, bridge=False, source_parts=True)
+    assert m["text_faults"]["path"] == str(faults) and m["text_faults"]["sha256"]
+    assert m["word_parts/greek/parts.tsv"] == {"path": str(tmp_path / "wp" / "greek/parts.tsv"), "missing": True}
+    assert "glottolog_lineage" in m and any(k.startswith("split_families/") for k in m)
+    assert not any(k.startswith("aramaic") for k in m)                       # no bridge, no Aramaic keys
+    assert not any(k.startswith("word_parts") for k in align_text.more_inputs({}, bridge=False, source_parts=False))
+
+    kit = tmp_path / "kits" / "xxx"
+    (kit / "lists").mkdir(parents=True)
+    (kit / "kit.yaml").write_text("kit: xxx\nformat: 0.6\nversion: 2026-12-15.1\n", encoding="utf-8")
+    (kit / "repairs.yaml").write_text("repairs:\n  - {id: verb_complex, setting: {arm: M, list: lists/helper_verbs.json}}\n", encoding="utf-8")
+    (kit / "lists" / "helper_verbs.json").write_text('{"list": []}', encoding="utf-8")
+    monkeypatch.setenv("LASHON_KITS", str(tmp_path / "kits"))
+    k = align_text.kit_record("xxx")
+    assert k["used"] and k["kit"] == "xxx" and k["version"] == "2026-12-15.1" and k["format"] == "0.6"
+    assert sorted(k["files"]) == ["kit.yaml", "lists/helper_verbs.json", "repairs.yaml"] and all(k["files"].values())
+    assert align_text.kit_record("yyy") == {"used": False, "why": "no kit for yyy", "root": str(tmp_path / "kits")}
+    monkeypatch.setenv("LASHON_KITS", str(tmp_path / "nowhere"))
+    assert align_text.kit_record("xxx")["why"] == f"no kits folder at {tmp_path / 'nowhere'}"

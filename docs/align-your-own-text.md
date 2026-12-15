@@ -81,7 +81,7 @@ What you get in `OUT`:
 | `compact/_index/` | what the compact files are read with: the source-word index of your text's books (`<BOOK>_lexemes.json`, `_keys`, `_fn`, `_fn_keys`, stamped in `_source.json`) and the verse map (`_versification_<scheme>.json`). The same files as compact-alignments' own `_index/`, for your books only |
 | `align_<method>_<edition>_<BOOK>.jsonl` | the links from each step: `eflomal`, `gloss`, `spanext`, `gapfill`, `residual`, by source part; `words/` holds the same by whole words |
 | `target-stopwords/`, `target-morphology/` | function words and affixes learned from your text |
-| `align-text-run.json` | the run record: package version, git commit, sha256 of your text and of every input and setting, and each step's command, exit code and time |
+| `align-text-run.json` | the run record: package version and git commit (of this package and of lashon, which holds the language analysis), the language's kit (version and sha256 of its files, when the language has one), sha256 of your text and of every input and setting, and each step's command, exit code and time |
 | `run.log` | the steps' output |
 
 **Verse numbers in the output are the source text's, not yours.** Every output keys a verse by the Hebrew/Greek source's
